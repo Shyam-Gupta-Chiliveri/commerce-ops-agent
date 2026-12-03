@@ -1,6 +1,6 @@
 # Commerce ops agent
 
-**Live:** [https://ops.138.2.179.154.sslip.io/](https://ops.138.2.179.154.sslip.io/) — the same page as the local prototype, served by Docker on the Oracle VM.
+**Live:** [https://shyam-gupta-chiliveri.github.io/commerce-ops-agent/](https://shyam-gupta-chiliveri.github.io/commerce-ops-agent/) — the same page as the local prototype, published on GitHub Pages.
 
 A small, runnable version of the pipeline in the SNOCKS Junior AI Engineer posting: pull Shopify, Zendesk, Klaviyo, Anvyl and Sage over REST, land them in a warehouse, and let an agent answer customer-service tickets from those rows. Quality is measured. Nothing is written back to the source systems.
 
