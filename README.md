@@ -2,7 +2,7 @@
 
 **Live:** [https://shyam-gupta-chiliveri.github.io/commerce-ops-agent/](https://shyam-gupta-chiliveri.github.io/commerce-ops-agent/) — the same page as the local prototype, published on GitHub Pages.
 
-A small, runnable version of the pipeline in the SNOCKS Junior AI Engineer posting: pull Shopify, Zendesk, Klaviyo, Anvyl and Sage over REST, land them in a warehouse, and let an agent answer customer-service tickets from those rows. Quality is measured. Nothing is written back to the source systems.
+A small, runnable version of the pipeline: pull Shopify, Zendesk, Klaviyo, Anvyl and Sage over REST, land them in a warehouse, and let an agent answer customer-service tickets from those rows. Quality is measured. Nothing is written back to the source systems.
 
 Harbor House, the shop in the fixtures, is fictional. It is not SNOCKS data and it is not a former employer's data. The 16 supplier invoices are the real output of [invoice-review-agent](https://github.com/Shyam-Gupta-Chiliveri/invoice-review-agent), copied into `fixtures/quellberg/results.csv`.
 
