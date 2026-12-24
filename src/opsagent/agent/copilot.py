@@ -104,5 +104,5 @@ def _note(case: CaseFile, actions: list[str]) -> str:
         f"Shopify {order}, financial_status {status}, fulfillment_status {fulfillment}, Bestand {case.on_hand}.\n"
         f"Supply: {blocks}.\n"
         f"Aktionen vorgeschlagen, nicht ausgeführt: {', '.join(actions)}.\n"
-        "Schreibzugriff auf Shopify, Resolvia, Klaviyo und Sage ist in diesem Lauf nicht verdrahtet."
+        "Schreibzugriff auf Shopify, Zendesk, Klaviyo und Sage ist in diesem Lauf nicht verdrahtet."
     )
