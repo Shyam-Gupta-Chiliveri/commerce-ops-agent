@@ -8,8 +8,6 @@ class ZendeskClient:
 
     Auth is Basic: `{email}/token:{api_token}`.
     Collections return next_page until it is null.
-    Resolvia, which SNOCKS uses as the helpdesk, would be a second client
-    writing the same ticket tables. This client does not pretend to be Resolvia.
     """
 
     def __init__(self, session: ApiSession):
