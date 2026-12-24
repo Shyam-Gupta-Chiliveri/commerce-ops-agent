@@ -4,7 +4,7 @@
 
 A small, runnable version of the pipeline: pull Shopify, Zendesk, Klaviyo, Anvyl and Sage over REST, land them in a warehouse, and let an agent answer customer-service tickets from those rows. Quality is measured. Nothing is written back to the source systems.
 
-Harbor House, the shop in the fixtures, is fictional. It is not SNOCKS data and it is not a former employer's data. The 16 supplier invoices are the real output of [invoice-review-agent](https://github.com/Shyam-Gupta-Chiliveri/invoice-review-agent), copied into `fixtures/quellberg/results.csv`.
+Harbor House, the shop in the fixtures, is fictional. It is not a former employer's or a real company's data. The 16 supplier invoices are the real output of [invoice-review-agent](https://github.com/Shyam-Gupta-Chiliveri/invoice-review-agent), copied into `fixtures/quellberg/results.csv`.
 
 ## Run
 
@@ -44,7 +44,7 @@ The warehouse join `gold_customer_service` is the whole point:
 
 Shopify is the shop. Orders, payments, fulfilments, inventory. This client uses the Admin REST API, version `2024-10`, header `X-Shopify-Access-Token`. List endpoints page with an opaque `page_info` cursor in the `Link` header. A real double-charge check is `GET /orders/{id}/transactions.json`: kind `sale`, status `success`. One sale means the shop cannot confirm a second charge. Inventory in production is two calls, variant to `inventory_item_id`, then inventory levels by location. The fixture returns both in a shortened form.
 
-Zendesk is a support desk: tickets, users, comments. Auth is Basic, `{email}/token:{api_token}`. Collections return `next_page` until it is null. The posting also names Resolvia. SNOCKS has publicly reviewed Resolvia, the Shopify helpdesk app, as their support tool. Resolvia's API is not this client. A Resolvia adapter would fill the same `zendesk_tickets` table. The agent does not change.
+Zendesk is a support desk: tickets, users, comments. Auth is Basic, `{email}/token:{api_token}`. Collections return `next_page` until it is null.
 
 Klaviyo is the customer messaging record: placed order, fulfilled, refunded, and which campaign email was already sent. Every call needs `Authorization: Klaviyo-API-Key ...` and a `revision` header. Collections page with `links.next`. The revision pinned here is `2025-04-15`; a live account needs a revision Klaviyo still accepts. This project only reads. Suppressing a winback flow is a write, and the agent queues it for a person.
 
@@ -74,14 +74,10 @@ A 429 is retried with `Retry-After`. Shopify webhooks are checked with `X-Shopif
 
 The grounded drafter passes 6/6 tickets and 53/53 checks, with 0 policy violations. The ungrounded drafter, which answers from the ticket text alone, passes 0/6 and raises 20 violations, including a promised Sunday and an invented tracking number. Model cost is EUR 0 in both rows because no model is called. A Claude or OpenAI call would be another function with the same signature, and the critic in `draft.py` would still have to pass before a person sends the text. The decision to refund, exchange, or block a bill is not left to the model. That is the same split as the receipt agent: the model may word the answer, the rule decides.
 
-## Map to the posting
+## What it covers
 
 - AI automation from prototype to something you can run: `python -m opsagent demo`, Dockerfile, pytest, GitHub Actions.
 - APIs into a warehouse the agent can use: the five clients, then `gold_customer_service`.
 - Customer service, supply chain, and reporting in one place: the six tickets, the Anvyl/Sage block on #1048, and the Quellberg invoice queue.
 - Quality, cost, latency: the eval table. Latency on this fixture is under a millisecond because there is no model call. That number is only meaningful next to the 0 violations. A live model would add seconds and a per-ticket cost, which is why the critic stays outside the model.
 - Several projects at once, with a person still in the loop: the agent proposes actions and executes none.
-
-## What not to claim
-
-These fixture orders are not the Shopify shop from HCL, and they are not SNOCKS production. The HCL integration named on the CV was internal. This repository is the same pattern, rebuilt so it can be opened, tested, and measured. If a question is about that older system, answer from what you actually remember of it. The numbers above belong to this repo.
